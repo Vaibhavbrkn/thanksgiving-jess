@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#2a1409">
+<title>Pull up a chair, Jess</title>
+<meta name="description" content="A Thanksgiving table, set for Jess. Sound on.">
+<meta property="og:title" content="Pull up a chair, Jess 🍂">
+<meta property="og:description" content="A Thanksgiving table, set for Jess. Sound on.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://vaibhavbrkn.github.io/thanksgiving-jess/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Mulish:wght@600;700;800&family=Caveat:wght@700&display=swap" rel="stylesheet">
+<link rel="preload" href="img/cover.webp" as="image" type="image/webp">
+<style>
+:root{--serif:"Cormorant Garamond","Iowan Old Style",Georgia,serif;--sans:"Mulish",system-ui,Roboto,sans-serif;--hand:"Caveat","Segoe Script",cursive;
+ --cue:#ffd60a;--gold:#ffd9a0;--rust:#c2561f;--ink:#3b2418;--paper:#fbf1dc}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;background:#160b05;overflow:hidden;overscroll-behavior:none}
+body{font-family:var(--sans);color:#fff;-webkit-font-smoothing:antialiased;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-action:manipulation}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;touch-action:manipulation}
+[hidden]{display:none!important}
+#stage{position:relative;width:100%;height:100vh;height:100dvh;margin:0 auto;overflow:hidden;background:#2a1409;isolation:isolate}
+@media(min-width:600px){body{display:grid;place-items:center;background:radial-gradient(70% 60% at 50% 40%,#4a2410,#120804)}
+ #stage{width:430px;height:min(900px,100dvh - 32px);border-radius:32px;box-shadow:0 30px 90px rgba(0,0,0,.6),0 0 0 10px #1d0f07}}
+#bg{position:absolute;inset:0;z-index:0}
+.pic{position:absolute;inset:0;background:center/cover no-repeat;opacity:0;transition:opacity 1.2s ease}
+.pic.on{opacity:1}
+.veil{position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,rgba(30,12,4,.15),rgba(30,12,4,.55))}
+#leaves{position:absolute;inset:0;z-index:2;pointer-events:none;overflow:hidden;transition:opacity 1s}
+#leaves i{position:absolute;top:-40px;font-style:normal;opacity:.85;animation:fall linear infinite}
+@keyframes fall{0%{transform:translate3d(0,-40px,0) rotate(0)}50%{transform:translate3d(var(--dx),55vh,0) rotate(200deg)}100%{transform:translate3d(calc(var(--dx)*-.4),115vh,0) rotate(400deg)}}
+.s{position:absolute;inset:0;z-index:3;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:calc(28px + env(safe-area-inset-top)) 22px calc(26px + env(safe-area-inset-bottom));text-align:center;opacity:0;pointer-events:none;transition:opacity .7s ease;overflow-y:auto}
+.s.on{opacity:1;pointer-events:auto}
+.kick{font-family:var(--sans);font-weight:800;font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);margin-bottom:12px;text-shadow:0 1px 8px rgba(0,0,0,.5)}
+h1{font-family:var(--serif);font-weight:600;font-size:46px;line-height:1.02;text-shadow:0 2px 18px rgba(30,10,0,.55)}
+h2{font-family:var(--serif);font-weight:600;font-size:34px;line-height:1.08;margin-bottom:10px;text-shadow:0 2px 14px rgba(30,10,0,.6)}
+p.t{font-family:var(--serif);font-size:21px;line-height:1.32;max-width:310px;text-shadow:0 1px 12px rgba(25,8,0,.7)}
+p.t em{color:var(--gold)}
+.sm{font-size:14px;opacity:.85;margin-top:10px;max-width:300px;line-height:1.4;text-shadow:0 1px 8px rgba(0,0,0,.6)}
+.btn{position:relative;display:inline-flex;align-items:center;gap:8px;margin-top:20px;padding:14px 26px;border-radius:999px;background:var(--cue);color:#2b2100;font-weight:800;font-size:16px;box-shadow:0 8px 22px rgba(0,0,0,.4);animation:pulse 1.8s ease-in-out infinite}
+.btn .h{display:inline-block;animation:point 1.4s ease-in-out infinite}
+.btn.ghost{background:rgba(255,255,255,.16);color:#fff;animation:none;backdrop-filter:blur(6px);font-weight:700;font-size:14px;padding:10px 18px}
+.btn.wa{background:#25d366;color:#06361a}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(255,214,10,.55),0 8px 22px rgba(0,0,0,.4)}50%{box-shadow:0 0 0 12px rgba(255,214,10,0),0 8px 22px rgba(0,0,0,.4)}}
+@keyframes point{0%,100%{transform:translateX(0)}50%{transform:translateX(5px)}}
+.fade{opacity:0;transform:translateY(8px);transition:opacity .8s ease,transform .8s ease}
+.fade.on{opacity:1;transform:none}
+/* basket */
+#basket{position:relative;width:250px;height:190px;margin:6px 0 4px}
+#basket .rim{position:absolute;left:10px;right:10px;bottom:46px;height:14px;border-radius:8px;background:#8a5a2b;box-shadow:0 2px 0 #5e3a17;z-index:3}
+#basket .body{position:absolute;left:24px;right:24px;bottom:0;height:62px;border-radius:6px 6px 34px 34px;z-index:2;
+ background:repeating-linear-gradient(45deg,#b27a3b 0 7px,#9a6428 7px 14px),#9a6428;box-shadow:0 8px 20px rgba(0,0,0,.45)}
+#basket .it{position:absolute;font-size:40px;z-index:1;opacity:0;transform:translateY(-120px) scale(.6);transition:transform .8s cubic-bezier(.3,1.5,.5,1),opacity .4s;text-shadow:0 3px 4px rgba(0,0,0,.35)}
+#basket .it.on{opacity:1;transform:none}
+#gl{min-height:92px;display:flex;align-items:center;justify-content:center}
+/* candle */
+#candle{position:relative;width:70px;height:170px;margin:4px 0;display:block}
+#candle .wax{position:absolute;left:21px;bottom:0;width:28px;height:110px;border-radius:5px;background:linear-gradient(90deg,#e9d7b4,#fff3d6 45%,#e0c99b);box-shadow:0 0 0 1px rgba(0,0,0,.2)}
+#candle .wick{position:absolute;left:34px;bottom:108px;width:3px;height:12px;background:#2a1a10;border-radius:2px}
+#candle .fl{position:absolute;left:23px;bottom:116px;width:24px;height:46px;border-radius:50% 50% 50% 50%/62% 62% 38% 38%;background:radial-gradient(circle at 50% 70%,#fff8d0,#ffc14a 55%,#ff7a1a);opacity:0;transform:scale(.2);transform-origin:50% 100%;transition:opacity .7s,transform .7s}
+#candle.on .fl{opacity:1;transform:scale(1);animation:flick 1.3s ease-in-out infinite alternate}
+#candle .aura{position:absolute;left:-100px;bottom:20px;width:270px;height:270px;border-radius:50%;background:radial-gradient(circle,rgba(255,190,90,.5),rgba(255,160,50,0) 66%);opacity:0;transition:opacity 1.2s;pointer-events:none}
+#candle.on .aura{opacity:1}
+@keyframes flick{from{transform:scale(1) rotate(-2deg)}to{transform:scale(1.07,.96) rotate(2deg)}}
+.verse{font-family:var(--serif);font-style:italic;font-size:20px;line-height:1.3;max-width:310px;text-shadow:0 1px 10px rgba(0,0,0,.8)}
+.verse b{display:block;font-style:normal;font-family:var(--sans);font-size:11px;letter-spacing:.2em;color:var(--gold);margin-top:8px}
+/* drone show */
+#show{position:absolute;inset:0;z-index:2;width:100%;height:100%;display:none}
+#sh.on-show #show{display:block}
+#shintro{position:absolute;left:0;right:0;top:20%;text-align:center;padding:0 24px;transition:opacity .6s}
+#sh.on-show #shintro{opacity:0;pointer-events:none}
+#cap{position:absolute;left:0;right:0;bottom:calc(92px + env(safe-area-inset-bottom));text-align:center;font-family:var(--serif);font-style:italic;font-size:21px;color:#ffe9c4;text-shadow:0 2px 12px #000;padding:0 24px;opacity:0;transition:opacity .8s}
+#cap.on{opacity:1}
+#shbar{position:absolute;left:0;right:0;bottom:calc(24px + env(safe-area-inset-bottom));display:flex;justify-content:center;gap:10px}
+#shbar .btn{margin-top:0}
+/* steps */
+.prog{display:flex;gap:6px;margin-bottom:12px}
+.prog i{width:22px;height:5px;border-radius:3px;background:rgba(255,255,255,.28)}
+.prog i.on{background:var(--cue)}
+.card{width:100%;max-width:340px;background:rgba(36,16,6,.62);backdrop-filter:blur(8px);border:1px solid rgba(255,217,160,.28);border-radius:20px;padding:16px 14px 14px;text-align:left;box-shadow:0 14px 40px rgba(0,0,0,.4)}
+.card h3{font-family:var(--sans);font-size:11px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin:12px 0 8px}
+.card h3:first-child{margin-top:0}
+.chips{display:flex;flex-wrap:wrap;gap:7px}
+.chip{padding:9px 13px;border-radius:999px;border:1.5px solid rgba(255,217,160,.45);background:rgba(255,255,255,.07);font-weight:700;font-size:14px;color:#fff}
+.chip.on{background:var(--cue);border-color:var(--cue);color:#2b2100}
+.chip.on::before{content:"✓ "}
+.note{font-family:var(--serif);font-style:italic;font-size:15px;color:#ffe9c4;margin:8px 2px 0;line-height:1.3}
+/* menu card */
+.menu{width:100%;max-width:340px;background:var(--paper);color:var(--ink);border-radius:6px;padding:20px 18px 16px;text-align:center;box-shadow:0 18px 50px rgba(0,0,0,.5);outline:2px solid #b8893f;outline-offset:-9px;position:relative}
+.menu .mk{font-weight:800;font-size:10px;letter-spacing:.24em;text-transform:uppercase;color:var(--rust)}
+.menu .mt{font-family:var(--hand);font-size:36px;line-height:1;margin:2px 0 8px;color:#7a2e0e}
+.menu .row{font-family:var(--serif);font-size:16.5px;line-height:1.22;margin:5px 0;font-weight:600}
+.menu .row small{display:block;font-family:var(--sans);font-size:9.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--rust);font-weight:800;margin-bottom:1px}
+.menu hr{border:0;border-top:1px dashed #b8893f;margin:8px 20px}
+.ask{font-family:var(--serif);font-size:19px;line-height:1.28;max-width:320px;margin-top:14px;text-shadow:0 1px 10px #000}
+#mute{position:absolute;top:calc(12px + env(safe-area-inset-top));right:12px;z-index:9;width:40px;height:40px;border-radius:50%;background:rgba(0,0,0,.35);font-size:18px;backdrop-filter:blur(4px)}
+#escape{position:absolute;inset:0;z-index:20;background:#2a1409;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:30px;text-align:center}
+#escape a{color:#2b2100}
+</style>
+</head>
+<body>
+<div id="stage">
+ <div id="bg"><div class="pic on" data-k="cover"></div><div class="pic" data-k="bokeh"></div><div class="pic" data-k="grace"></div><div class="pic" data-k="night"></div></div>
+ <div class="veil"></div>
+ <div id="leaves"></div>
+ <button id="mute" aria-label="Sound" hidden>🔊</button>
+
+ <section class="s on" id="s0" data-bg="cover">
+  <div class="kick fade" data-d="300">A Thanksgiving, done properly</div>
+  <h1 class="fade" data-d="800">Pull up<br>a chair, Jess</h1>
+  <p class="t fade" style="margin-top:16px" data-d="1700">You said Thanksgiving has a process behind it. <em>Fair.</em> So I did my homework.</p>
+  <button class="btn fade" data-d="2600" data-go="1"><span class="h">👉</span> Begin</button>
+ </section>
+
+ <section class="s" id="s1" data-bg="bokeh">
+  <div class="kick">Step one · Gratitude</div>
+  <h2>Every Thanksgiving<br>starts here</h2>
+  <p class="sm" style="margin:0 0 4px">Before any food, you say what you're thankful for.</p>
+  <div id="basket"><div class="body"></div><div class="rim"></div></div>
+  <div id="gl"><p class="t" id="gtxt"></p></div>
+  <button class="btn" id="gbtn"><span class="h">👉</span> <span id="gbl">Fill the basket</span></button>
+ </section>
+
+ <section class="s" id="s2" data-bg="grace">
+  <div class="kick">Step two · Grace</div>
+  <div id="candle"><div class="aura"></div><div class="wax"></div><div class="wick"></div><div class="fl"></div></div>
+  <p class="sm fade" id="gcue" style="margin:0 0 8px">Light the candle.</p>
+  <div id="graceBody" style="display:none">
+   <p class="verse fade" id="v1">"Enter into his gates with thanksgiving, and into his courts with praise: be thankful unto him, and bless his name."<b>PSALM 100:4</b></p>
+   <p class="verse fade" id="v2" style="margin-top:14px">Come, Lord Jesus, be our guest, and let these gifts to us be blessed. Thank You for this table, for the people who gather at it, and for Jess. Amen.</p>
+  </div>
+  <button class="btn" id="cbtn"><span class="h">👉</span> Light the candle</button>
+ </section>
+
+ <section class="s" id="sh" data-bg="night">
+  <canvas id="show"></canvas>
+  <div id="shintro"><div class="kick">Step three · A little show</div><h2>And now,<br>look up</h2></div>
+  <div id="cap"></div>
+  <div id="shbar"><button class="btn" id="shgo"><span class="h">👉</span> Look up</button></div>
+ </section>
+
+ <section class="s" id="s4" data-bg="bokeh">
+  <div class="kick">Step three · The process</div>
+  <h2>A proper Thanksgiving<br>has steps</h2>
+  <p class="t">Gratitude, grace, the feast, a hymn, the thankful round, pie. Yours is next. Pick what you like as we go; nothing is wrong.</p>
+  <button class="btn" data-go="5"><span class="h">👉</span> Set the table</button>
+ </section>
+
+ <section class="s" id="st1" data-bg="bokeh"><div class="prog"></div><h2>The day</h2>
+  <div class="card"><h3>Which day?</h3><div class="chips" id="c-day"></div><h3>What time?</h3><div class="chips" data-k="time" data-one="1"><button class="chip">Lunch</button><button class="chip">Early evening</button><button class="chip">Dinner</button></div></div>
+  <p class="note">Weekends, since your weeks are full.</p><button class="btn" data-next><span class="h">👉</span> Next</button></section>
+ <section class="s" id="st2" data-bg="bokeh"><div class="prog"></div><h2>The table</h2>
+  <div class="card"><h3>Where shall we sit?</h3><div class="chips" data-k="where" data-one="1"><button class="chip">A cosy restaurant</button><button class="chip">A quiet café</button><button class="chip">Dinner ordered in</button><button class="chip">A picnic outdoors</button><button class="chip">You pick</button></div></div>
+  <p class="note">A table for two, set properly.</p><button class="btn" data-next><span class="h">👉</span> Next</button></section>
+ <section class="s" id="st3" data-bg="bokeh"><div class="prog"></div><h2>The feast</h2>
+  <div class="card"><h3>The main</h3><div class="chips" data-k="main" data-one="1"><button class="chip">Chicken biryani</button><button class="chip">Herb roast chicken</button><button class="chip">Veg pulao &amp; paneer tikka</button><button class="chip">Surprise me</button></div>
+  <h3>Sides (pick a few)</h3><div class="chips" data-k="sides"><button class="chip">Appam &amp; stew</button><button class="chip">Mashed potatoes</button><button class="chip">Sweet potato</button><button class="chip">Fresh salad</button><button class="chip">Raita</button></div>
+  <h3>Spice</h3><div class="chips" data-k="spice" data-one="1"><button class="chip">Mild</button><button class="chip">Medium</button><button class="chip">Proper hot</button></div></div>
+  <button class="btn" data-next><span class="h">👉</span> Next</button></section>
+ <section class="s" id="st4" data-bg="bokeh"><div class="prog"></div><h2>The sweet end</h2>
+  <div class="card"><h3>Dessert (pick a few)</h3><div class="chips" data-k="dessert"><button class="chip">Pumpkin pie</button><button class="chip">Plum cake</button><button class="chip">Double ka meetha</button><button class="chip">Payasam</button><button class="chip">A plate of Pepero</button></div>
+  <h3>To drink</h3><div class="chips" data-k="drink" data-one="1"><button class="chip">Filter coffee</button><button class="chip">Masala chai</button><button class="chip">Hot chocolate</button><button class="chip">Lime soda</button></div></div>
+  <button class="btn" data-next><span class="h">👉</span> Next</button></section>
+ <section class="s" id="st5" data-bg="grace"><div class="prog"></div><h2>Grace &amp; song</h2>
+  <div class="card"><h3>Who says grace?</h3><div class="chips" data-k="grace" data-one="1"><button class="chip">You</button><button class="chip">Me</button><button class="chip">Together</button><button class="chip">A silent grace</button></div>
+  <h3>The hymn</h3><div class="chips" data-k="hymn" data-one="1"><button class="chip">Sing it together</button><button class="chip">Just listen</button><button class="chip">Skip the hymn</button></div></div>
+  <p class="note">"Come, ye thankful people, come, raise the song of harvest-home."</p><button class="btn" data-next><span class="h">👉</span> Next</button></section>
+ <section class="s" id="st6" data-bg="grace"><div class="prog"></div><h2>The thankful round</h2>
+  <div class="card"><h3>Each of us names…</h3><div class="chips" data-k="round" data-one="1"><button class="chip">One thing each</button><button class="chip">Three things each</button><button class="chip">As many as it takes</button></div>
+  <h3>Anything to avoid?</h3><div class="chips" data-k="avoid" data-one="1"><button class="chip">Nothing</button><button class="chip">No chicken</button><button class="chip">An allergy, I'll tell you</button></div>
+  <h3>After dinner</h3><div class="chips" data-k="after" data-one="1"><button class="chip">Pack me leftovers</button><button class="chip">A Pepero for the road</button><button class="chip">Just the memories</button></div></div>
+  <button class="btn" data-next><span class="h">👉</span> See your Thanksgiving</button></section>
+
+ <section class="s" id="ssum" data-bg="cover">
+  <div class="menu" id="menu"></div>
+  <p class="ask">Please screenshot this and send it to me, or tap the green button. I'll only know your choices once you share one. 🙏</p>
+  <a class="btn wa" id="wa" target="_blank" rel="noopener" style="animation:none;text-decoration:none">Send on WhatsApp</a>
+  <button class="btn ghost" id="redo">Change something</button>
+ </section>
+
+ <div id="escape" hidden><div style="font-size:42px">🍂</div><p class="t">This opens best in your phone's browser.</p><a class="btn" id="eOut" style="text-decoration:none"></a><p class="sm" id="eIos"></p><button class="btn ghost" id="eStay">Stay here</button></div>
+</div>
+<audio id="aud" src="music.m4a" loop preload="auto"></audio>
+<script src="app.js?v=1"></script>
+</body>
+</html>
