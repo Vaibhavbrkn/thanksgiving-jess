@@ -73,6 +73,7 @@ function show(i, push = true) {
 const next = () => show(cur + 1);
 addEventListener("popstate", () => { if (cur > 0) show(cur - 1, false); else history.back(); });
 history.replaceState({ i: 0 }, "");
+cur = 0; reveal($("#s0"));
 
 document.addEventListener("click", (e) => {
   const g = e.target.closest("[data-go]");
